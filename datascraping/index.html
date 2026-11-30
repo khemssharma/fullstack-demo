@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google Results Scraper – Docs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1310;--bg-glow:#1d2a14;--paper:#eef7d2;--ink:#172612;--ink-soft:#55663f;--rule:#c9dc96;--accent:#163d22;--accent-hover:#1f5530;--lime:greenyellow}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;display:flex;justify-content:center;padding:24px 16px;font-family:"Inter",system-ui,sans-serif;color:var(--ink);line-height:1.55;background:radial-gradient(900px 500px at 50% -10%,var(--bg-glow),transparent 70%),var(--bg)}
+.card{width:100%;max-width:760px;height:fit-content;background:var(--paper);border-radius:24px;padding:clamp(20px,5vw,40px);box-shadow:0 0 0 6px rgba(173,255,47,.12),0 30px 60px -20px rgba(0,0,0,.7)}
+h1{margin:0 0 8px;font-family:"Fraunces",Georgia,serif;font-weight:800;font-size:clamp(2rem,8vw,2.75rem);letter-spacing:-.02em;line-height:1.05}
+h2{margin:0 0 6px;font-family:"Fraunces",Georgia,serif;font-weight:600;font-size:1.5rem;letter-spacing:-.01em}
+.lead,.note{color:var(--ink-soft);margin:0}
+section{margin-top:32px;padding-top:24px;border-top:1.5px solid var(--rule)}
+ol,ul{padding-left:1.2em;margin:10px 0}
+li{margin:4px 0;overflow-wrap:anywhere}
+code.i{background:#fff;border:1.5px solid var(--rule);border-radius:6px;padding:1px 6px;font-size:.9em}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 10px}
+button,a.btn{height:44px;padding:0 20px;display:inline-flex;align-items:center;font:inherit;font-weight:600;font-size:.95rem;color:var(--lime);background:var(--accent);border:none;border-radius:14px;cursor:pointer;text-decoration:none;transition:background .15s,transform .1s}
+button:hover,a.btn:hover{background:var(--accent-hover)}
+button:active{transform:translateY(1px)}
+button:focus-visible,a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+pre{margin:0;max-height:320px;overflow:auto;padding:16px;background:var(--accent);color:#e4f5b8;border-radius:14px;font:.8rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre}
+.bm{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Google results scraper</h1>
+<p class="lead">Collects the title, URL and snippet from the first 5 Google search result pages and downloads them as a <code class="i">.txt</code> file. There are two ways to use it: the console script or the bookmarklet.</p>
+
+<section>
+<h2>1. Console script</h2>
+<p class="note">Best for one-off use. The code is easy to read and tweak.</p>
+<ol>
+<li>Search on Google and let the results page load.</li>
+<li>Press <code class="i">F12</code> and open the <b>Console</b> tab.</li>
+<li>Copy the code below, paste it in, and press <code class="i">Enter</code>.</li>
+<li>Within 5 to 10 seconds, <code class="i">google_results_&lt;query&gt;.txt</code> will download.</li>
+</ol>
+<div class="bar"><button data-copy="code1">Copy console script</button></div>
+<pre id="out1"></pre>
+</section>
+
+<section>
+<h2>2. Bookmarklet</h2>
+<p class="note">Runs in one click, so there is no need to paste the code again for every search.</p>
+<ol>
+<li>Drag the button below onto your bookmarks bar (show the bar with <code class="i">Ctrl+Shift+B</code>).</li>
+<li>If dragging doesn't work, copy the code, <b>Edit</b> any bookmark and paste the code into its <b>URL</b> field.</li>
+<li>On a Google results page, click the bookmark.</li>
+</ol>
+<div class="bar">
+<a class="btn" id="bmlink" href="#" draggable="true" title="Drag me to the bookmarks bar">Google Scraper</a>
+<button data-copy="code2">Copy bookmarklet</button>
+</div>
+<pre id="out2" class="bm"></pre>
+</section>
+
+<section>
+<h2>Things to keep in mind</h2>
+<ul>
+<li>If <code class="i">javascript:</code> disappears when you paste, type it again at the start.</li>
+<li>If snippets come back empty, Google has changed its class names. Update the <code class="i">.VwiC3b</code> selector.</li>
+<li>If a CAPTCHA appears, the script stops and no file is saved. Solve the CAPTCHA, wait a while and run it again.</li>
+<li>Some browsers or extensions block bookmarklets. If that happens, use the console script.</li>
+<li>Scraping Google automatically goes against its Terms of Service. It is fine for small personal use, but for anything larger use the Custom Search JSON API or a SERP API.</li>
+</ul>
+</section>
+</main>
+
+<script type="text/plain" id="code1">(async () => {
+  const query = new URLSearchParams(location.search).get("q");
+  if (!query) {
+    console.error("Open a Google search results page first, then run this.");
+    return;
+  }
+
+  const PAGES = 5;
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const clean = (s) => (s || "").replace(/\s+/g, " ").trim();
+  const results = [];
+  const seen = new Set();
+
+  const cleanUrl = (href) => {
+    try {
+      const u = new URL(href, location.origin);
+      // Unwrap Google redirect links like /url?q=...
+      if (u.pathname === "/url") return u.searchParams.get("q") || u.searchParams.get("url") || href;
+      return u.href;
+    } catch {
+      return href;
+    }
+  };
+
+  for (let p = 0; p < PAGES; p++) {
+    let doc = document;
+
+    if (p > 0) {
+      const url = `${location.origin}/search?q=${encodeURIComponent(query)}&start=${p * 10}&hl=en`;
+      console.log(`Fetching page ${p + 1}...`);
+      try {
+        const res = await fetch(url, { credentials: "include" });
+        const html = await res.text();
+        if (/unusual traffic|captcha/i.test(html)) {
+          console.warn("Google is showing a CAPTCHA. Stopping early.");
+          break;
+        }
+        doc = new DOMParser().parseFromString(html, "text/html");
+      } catch (e) {
+        console.error(`Failed to fetch page ${p + 1}:`, e);
+        break;
+      }
+      await sleep(1500 + Math.random() * 1500); // be gentle
+    }
+
+    doc.querySelectorAll("a h3").forEach((h3) => {
+      const a = h3.closest("a");
+      if (!a) return;
+
+      const link = cleanUrl(a.getAttribute("href"));
+      if (!link.startsWith("http") || seen.has(link)) return;
+      seen.add(link);
+
+      const container =
+        h3.closest("div.g") ||
+        h3.closest("div[data-hveid]") ||
+        a.parentElement?.parentElement?.parentElement;
+
+      const snippetEl = container?.querySelector(
+        '.VwiC3b, [data-sncf], .lEBKkf, div[style*="-webkit-line-clamp"]'
+      );
+
+      results.push({
+        page: p + 1,
+        title: clean(h3.textContent),
+        url: link,
+        snippet: clean(snippetEl?.textContent),
+      });
+    });
+
+    console.log(`Page ${p + 1} done. Total results so far: ${results.length}`);
+  }
+
+  if (!results.length) {
+    console.warn("No results found. Google's markup may have changed.");
+    return;
+  }
+
+  const text =
+    `Google results for: ${query}\nScraped: ${new Date().toLocaleString()}\nTotal: ${results.length}\n\n` +
+    results
+      .map(
+        (r, i) =>
+          `#${i + 1} (Page ${r.page})\nTitle: ${r.title}\nURL: ${r.url}\nSnippet: ${r.snippet || "N/A"}\n`
+      )
+      .join("\n" + "-".repeat(60) + "\n\n");
+
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `google_results_${query.replace(/\W+/g, "_").slice(0, 40)}.txt`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+
+  console.log("Done! File downloaded.", results);
+})();</script>
+
+<script type="text/plain" id="code2">javascript:(async()=>{const q=new URLSearchParams(location.search).get("q");if(!q){alert("Open a Google search results page first");return}const P=5,sl=ms=>new Promise(r=>setTimeout(r,ms)),cl=s=>(s||"").replace(/\s+/g," ").trim(),R=[],S=new Set(),cu=h=>{try{const u=new URL(h,location.origin);return u.pathname==="/url"?(u.searchParams.get("q")||u.searchParams.get("url")||h):u.href}catch{return h}};for(let p=0;p<P;p++){let d=document;if(p>0){try{const r=await fetch(location.origin+"/search?q="+encodeURIComponent(q)+"&start="+p*10+"&hl=en",{credentials:"include"});const h=await r.text();if(/unusual traffic|captcha/i.test(h)){alert("CAPTCHA detected, stopping");break}d=new DOMParser().parseFromString(h,"text/html")}catch(e){break}await sl(1500+Math.random()*1500)}d.querySelectorAll("a h3").forEach(h3=>{const a=h3.closest("a");if(!a)return;const l=cu(a.getAttribute("href"));if(!l.startsWith("http")||S.has(l))return;S.add(l);const c=h3.closest("div.g")||h3.closest("div[data-hveid]")||a.parentElement?.parentElement?.parentElement;const se=c?.querySelector(".VwiC3b,[data-sncf],.lEBKkf");R.push({page:p+1,title:cl(h3.textContent),url:l,snippet:cl(se?.textContent)})});console.log("Page "+(p+1)+" done: "+R.length)}if(!R.length){alert("No results found");return}const t="Google results for: "+q+"\nTotal: "+R.length+"\n\n"+R.map((r,i)=>"#"+(i+1)+" (Page "+r.page+")\nTitle: "+r.title+"\nURL: "+r.url+"\nSnippet: "+(r.snippet||"N/A")+"\n").join("\n"+"-".repeat(60)+"\n\n");const b=new Blob([t],{type:"text/plain;charset=utf-8"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="google_results_"+q.replace(/\W+/g,"_").slice(0,40)+".txt";document.body.appendChild(a);a.click();a.remove()})();</script>
+
+<script>
+const c1=document.getElementById("code1").textContent.trim();
+const c2=document.getElementById("code2").textContent.trim();
+const store={code1:c1,code2:c2};
+document.getElementById("out1").textContent=c1;
+document.getElementById("out2").textContent=c2;
+document.getElementById("bmlink").setAttribute("href",c2);
+document.getElementById("bmlink").addEventListener("click",e=>{e.preventDefault();alert("Drag this button to your bookmarks bar instead of clicking it here.")});
+document.querySelectorAll("[data-copy]").forEach(btn=>{
+  const label=btn.textContent;
+  btn.addEventListener("click",async()=>{
+    try{await navigator.clipboard.writeText(store[btn.dataset.copy]);btn.textContent="Copied"}
+    catch{btn.textContent="Copy failed, select the code manually"}
+    setTimeout(()=>btn.textContent=label,1800);
+  });
+});
+</script>
+</body>
+</html>
