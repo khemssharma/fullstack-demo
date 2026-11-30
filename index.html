@@ -1,0 +1,44 @@
+<html>
+    <head>
+        <title>CounterApp</title>
+        <link href="//www.gstatic.com/images/branding/searchlogo/ico/favicon.ico" rel="icon">
+    </head>
+    <body>
+
+        <div style="display: flex; height: 100vh; justify-content: center; align-items: center;">
+            <button id="button" onclick="toggleLike()"  style="margin: 10px;">
+                <span id="icon">
+                    🤍
+                </span>
+            </button>
+            <span id="span" >
+                0
+            </span>    
+        </div>
+        <script>
+            let likesCount = 0;
+            
+            const buttonElement = document.getElementById("button");
+            const numberElement =document.getElementById("span");
+            const iconElement = document.getElementById("icon")
+            function increment(){
+                let number = Number(numberElement.innerHTML)
+                number = number + 1;
+                numberElement.innerHTML = number;
+            }
+            function toggleLike(){
+                if (iconElement.innerText === "🤍"){
+                    iconElement.innerText = "❤️";
+                    likesCount++;
+                    numberElement.innerText = likesCount
+                }
+                else{
+                    iconElement.innerText = "🤍";
+                    likesCount--;
+                    numberElement.innerText = likesCount
+                }
+            }
+        </script>
+       
+    </body>
+</html>
