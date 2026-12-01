@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -30,6 +29,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 25px;
     box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
 }
@@ -69,6 +69,47 @@ body {
 .page-title {
     margin: 26px 0 18px;
     color: #102b55;
+}
+
+/* Feedback & Certificate Links */
+.links {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #dbe2ea;
+}
+
+.links a {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: #1557b0;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.links a:hover {
+    background: #10458e;
+}
+
+.links a.cert {
+    background: white;
+    color: #1557b0;
+    border: 2px solid #1557b0;
+}
+
+.links a.cert:hover {
+    background: #e8eef6;
 }
 
 /* Workspace */
@@ -210,6 +251,11 @@ iframe {
             </a>
         </span>
     </div>
+
+    <nav class="links" aria-label="Feedback and certificate links">
+        <a href="https://forms.gle/DpoUdbSLeqSsuuUv9">Day 2 Feedback</a>
+        <a class="cert" href="https://docs.google.com/forms/d/e/1FAIpQLSdznj7YNGI15_d1MCySbiwOq8UR1bTbyBvEWVybuxOMXVtIaA/viewform" target="_blank" rel="noopener noreferrer">Certificate of Participation</a>
+    </nav>
 
 </header>
 
