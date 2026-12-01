@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>React Like Button – Code & Output</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #172033;
+}
+
+/* Academy Header */
+.academy-header {
+    max-width: 1400px;
+    margin: 0 auto 22px;
+    padding: 18px 30px;
+    background: white;
+    border-top: 5px solid #1557b0;
+    border-radius: 0 0 12px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+/* Logo */
+.academy-logo {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Contact Details */
+.academy-details {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px 25px;
+}
+
+.academy-details span {
+    font-size: 14px;
+    color: #334155;
+    white-space: nowrap;
+}
+
+.academy-details a {
+    color: #1557b0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* Page Title */
+.page-title {
+    margin: 26px 0 18px;
+    color: #102b55;
+}
+
+/* Feedback & Certificate Links */
+.links {
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 18px;
+    border-top: 1px solid #dbe2ea;
+}
+
+.links a {
+    flex: 1 1 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 10px;
+    background: #1557b0;
+    color: white;
+    font-weight: 700;
+    font-size: 14px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.links a:hover {
+    background: #10458e;
+}
+
+.links a.cert {
+    background: white;
+    color: #1557b0;
+    border: 2px solid #1557b0;
+}
+
+.links a.cert:hover {
+    background: #e8eef6;
+}
+
+/* Workspace */
+.workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, .85fr);
+    gap: 20px;
+    max-width: 1400px;
+    margin: auto;
+    align-items: start;
+}
+
+/* Panels */
+.panel {
+    background: white;
+    border: 1px solid #dbe2ea;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, .06);
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: #e8eef6;
+    font-weight: 700;
+}
+
+/* Copy Button */
+.copy {
+    border: 0;
+    border-radius: 7px;
+    padding: 8px 13px;
+    background: #1557b0;
+    color: white;
+    cursor: pointer;
+}
+
+.copy:hover {
+    background: #10458e;
+}
+
+/* Code */
+pre {
+    margin: 0;
+    padding: 18px;
+    overflow: auto;
+    max-height: 78vh;
+    background: #0f172a;
+    color: #e2e8f0;
+    font: 13px/1.65 Consolas, Monaco, monospace;
+    white-space: pre;
+    tab-size: 4;
+}
+
+/* Live Output */
+iframe {
+    display: block;
+    width: 100%;
+    height: 520px;
+    border: 0;
+    background: white;
+}
+
+/* Footer */
+.academy-footer {
+    max-width: 1400px;
+    margin: 22px auto 0;
+    padding: 15px;
+    background: white;
+    border-top: 4px solid #1557b0;
+    border-radius: 8px;
+    text-align: center;
+    color: #334155;
+    font-size: 13px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+    body {
+        padding: 14px;
+    }
+
+    .academy-header {
+        flex-direction: column;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .academy-logo {
+        width: 90px;
+        height: 90px;
+    }
+
+    .academy-details {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .workspace {
+        grid-template-columns: 1fr;
+    }
+
+    pre {
+        max-height: 55vh;
+    }
+
+    iframe {
+        height: 420px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Academy Header -->
+<header class="academy-header">
+
+    <img src="logo-mark.png"
+         alt="SP Academy Logo"
+         class="academy-logo">
+
+    <div class="academy-details">
+        <span>
+            🌐 <a href="https://www.spacademy.ai" target="_blank" rel="noopener">
+                www.spacademy.ai
+            </a>
+        </span>
+
+        <span>☎ 9179133358</span>
+
+        <span>
+            ✉ <a href="mailto:director@spacademy.ai">
+                director@spacademy.ai
+            </a>
+        </span>
+    </div>
+
+    <nav class="links" aria-label="Feedback and certificate links">
+        <a href="https://forms.gle/DpoUdbSLeqSsuuUv9">Day 2 Feedback</a>
+        <a class="cert" href="https://docs.google.com/forms/d/e/1FAIpQLSdznj7YNGI15_d1MCySbiwOq8UR1bTbyBvEWVybuxOMXVtIaA/viewform" target="_blank" rel="noopener noreferrer">Certificate of Participation</a>
+    </nav>
+
+</header>
+
+<h1 class="page-title">React Like Button</h1>
+
+<main class="workspace">
+
+    <!-- Code Panel -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <span>React (App.js) Code</span>
+            <button class="copy" id="copyButton" type="button">
+                Copy code
+            </button>
+        </div>
+
+        <pre><code id="sourceCode">import React, { useState } from &quot;react&quot;;
+
+function App() {
+    const [likesCount, setLikesCount] = useState(0);
+    const [isLiked, setIsLiked] = useState(false);
+
+    function toggleLike() {
+        if (isLiked) {
+            setLikesCount(likesCount - 1);
+            setIsLiked(false);
+        } else {
+            setLikesCount(likesCount + 1);
+            setIsLiked(true);
+        }
+    }
+
+    return (
+        &lt;div style={{
+            display: &quot;flex&quot;,
+            height: &quot;100vh&quot;,
+            justifyContent: &quot;center&quot;,
+            alignItems: &quot;center&quot;
+        }}&gt;
+            &lt;button
+                onClick={toggleLike}
+                style={{ margin: &quot;10px&quot; }}
+            &gt;
+                &lt;span&gt;{isLiked ? &quot;❤️&quot; : &quot;🤍&quot;}&lt;/span&gt;
+            &lt;/button&gt;
+
+            &lt;span&gt;{likesCount}&lt;/span&gt;
+        &lt;/div&gt;
+    );
+}
+
+export default App;</code></pre>
+
+    </section>
+
+    <!-- Live Output Panel -->
+    <section class="panel">
+
+        <div class="panel-head">
+            <span>Live Output</span>
+        </div>
+
+        <iframe
+            title="React Like Button output"
+            srcdoc="&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+&lt;meta name='viewport' content='width=device-width, initial-scale=1'&gt;
+&lt;style&gt;
+body{margin:0;font-family:Arial,sans-serif}
+button{margin:10px;padding:8px 14px;font-size:24px;cursor:pointer}
+#root{height:100vh}
+.app{display:flex;height:100%;justify-content:center;align-items:center}
+.count{font-size:24px}
+&lt;/style&gt;
+&lt;script src='https://unpkg.com/react@18/umd/react.development.js' crossorigin&gt;&lt;/script&gt;
+&lt;script src='https://unpkg.com/react-dom@18/umd/react-dom.development.js' crossorigin&gt;&lt;/script&gt;
+&lt;script src='https://unpkg.com/@babel/standalone/babel.min.js'&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div id='root'&gt;&lt;/div&gt;
+&lt;script type='text/babel'&gt;
+const { useState } = React;
+
+function App() {
+    const [likesCount, setLikesCount] = useState(0);
+    const [isLiked, setIsLiked] = useState(false);
+
+    function toggleLike() {
+        if (isLiked) {
+            setLikesCount(likesCount - 1);
+            setIsLiked(false);
+        } else {
+            setLikesCount(likesCount + 1);
+            setIsLiked(true);
+        }
+    }
+
+    return (
+        &lt;div className='app'&gt;
+            &lt;button onClick={toggleLike}&gt;
+                {isLiked ? '❤️' : '🤍'}
+            &lt;/button&gt;
+            &lt;span className='count'&gt;{likesCount}&lt;/span&gt;
+        &lt;/div&gt;
+    );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(&lt;App /&gt;);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;">
+        </iframe>
+
+    </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="academy-footer">
+    © SP Academy | Learn. Build. Grow.
+</footer>
+
+<script>
+const copyButton = document.getElementById("copyButton");
+const sourceCode = document.getElementById("sourceCode");
+
+copyButton.addEventListener("click", async () => {
+    try {
+        await navigator.clipboard.writeText(sourceCode.textContent);
+
+        copyButton.textContent = "Copied!";
+
+        setTimeout(() => {
+            copyButton.textContent = "Copy code";
+        }, 1500);
+
+    } catch {
+        const range = document.createRange();
+        range.selectNodeContents(sourceCode);
+
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+
+        copyButton.textContent = "Select and copy";
+    }
+});
+</script>
+
+</body>
+</html>
