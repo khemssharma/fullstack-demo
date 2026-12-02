@@ -38,6 +38,7 @@ app.get("/", (req, res) => {
 
 // The iframe loads this page from the server (not srcdoc).
 app.get("/preview", (req, res) => {
+    res.set("Content-Type", "text/html; charset=utf-8");
     res.type("html").send(`<!DOCTYPE html>
 <html lang="en">
 <head>
