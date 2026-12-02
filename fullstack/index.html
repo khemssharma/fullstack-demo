@@ -282,7 +282,7 @@ iframe {
 
         <pre><code id="sourceCode">&lt;div class="app"&gt;
     &lt;button id="likeButton" type="button"&gt;
-        &lt;span id="icon"&gt;🤍&lt;/span&gt;
+        &lt;span id="icon"&gt;Like&lt;/span&gt;
     &lt;/button&gt;
 
     &lt;span id="count"&gt;0&lt;/span&gt;
@@ -296,7 +296,7 @@ iframe {
     const number = document.getElementById("count");
 
     function render(count) {
-        icon.textContent = isLiked ? "❤️" : "🤍";
+        icon.textContent = isLiked ? "Unlike" : "Like";
         number.textContent = count;
     }
 

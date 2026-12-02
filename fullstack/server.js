@@ -54,8 +54,8 @@ app.get("/preview", (req, res) => {
 </head>
 <body>
 <div class="app">
-    <button id="likeButton" type="button" aria-label="Like">
-        <span id="icon">ðŸ¤</span>
+    <button id="likeButton" type="button">
+        <span id="icon">Like</span>
     </button>
     <span id="count">0</span>
 </div>
@@ -69,8 +69,7 @@ app.get("/preview", (req, res) => {
 
     function render(count) {
         countElement.textContent = count;
-        icon.textContent = isLiked ? "â¤ï¸" : "ðŸ¤";
-        button.setAttribute("aria-pressed", String(isLiked));
+        icon.textContent = isLiked ? "Unlike" : "Like";
     }
 
     async function loadCount() {
